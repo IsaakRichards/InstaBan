@@ -3,6 +3,10 @@ name: Build & Release APK
 on:
   push:
     branches: [main]
+    # The Sailfish OS port has its own pipeline (sailfish.yml).
+    paths-ignore:
+      - 'sailfish/**'
+      - '.github/workflows/sailfish.yml'
   workflow_dispatch:
 
 permissions:

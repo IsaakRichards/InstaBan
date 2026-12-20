@@ -17,6 +17,10 @@ InstaBan is a thin shell around Instagram's own website (`instagram.com/direct/i
 
 Because it uses the real website, you log in on Instagram's own page. InstaBan never sees your password and doesn't use any private API, which keeps the ban risk about as low as using Instagram in a browser.
 
+## Sailfish OS (Commodore Callback 8020)
+
+A port for Sailfish OS lives in [`sailfish/`](sailfish/), with the same wall and the same `inject.js`, plus d-pad and keypad control. It has its own pipeline: each push to `main` that touches it publishes a `sailfish-v…` release with a `.rpm`. See [sailfish/README.md](sailfish/README.md).
+
 ## Building
 
 No Android Studio needed: every push to `main` builds the APK and publishes it under [Releases](../../releases). Grab the newest `InstaBan-*.apk`.

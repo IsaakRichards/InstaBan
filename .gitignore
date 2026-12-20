@@ -4,3 +4,6 @@ local.properties
 .idea/
 *.iml
 .DS_Store
+node_modules/
+rpmbuild/
+__pycache__/

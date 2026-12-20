@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=InstaBan
+Comment=Instagram Direct, and nothing else
+Icon=harbour-instaban
+Exec=sailfish-qml harbour-instaban
+X-Nemo-Application-Type=silica-qt5
+
+[X-Sailjail]
+OrganizationName=io.github.isaakrichards
+ApplicationName=harbour-instaban
+Permissions=Internet;WebView;Audio;Microphone;Camera;Pictures;Videos;Downloads
