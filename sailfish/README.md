@@ -41,6 +41,9 @@ devel-su pkcon install-local harbour-instaban-*.noarch.rpm
 ```
 
 It's pure QML run by `sailfish-qml`, so one noarch package fits every phone.
+The package asks only for what every Sailfish phone already has. The web
+engine it shows Instagram in (Sailfish WebView) comes with the Sailfish
+Browser and is far too big to bundle; if it's missing, the app says so.
 
 ## Layout
 

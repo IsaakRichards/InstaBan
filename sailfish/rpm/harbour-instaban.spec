@@ -19,9 +19,12 @@ Summary:    Instagram Direct, and nothing else
 License:    MIT
 URL:        https://github.com/IsaakRichards/InstaBan
 BuildArch:  noarch
-Requires:   sailfishsilica-qt5 >= 0.10.9
+# Only what every Sailfish OS phone already has, so the install never stops
+# on a dependency. The web engine (Sailfish WebView, part of the Sailfish
+# Browser) is far too big to bundle; if it's missing the app says so.
+Requires:   sailfishsilica-qt5
 Requires:   libsailfishapp-launcher
-Requires:   sailfish-components-webview-qt5
+AutoReqProv: no
 
 %description
 A messages-only Instagram client for Sailfish OS, made for the Commodore

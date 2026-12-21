@@ -1,20 +1,19 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
-import Sailfish.WebEngine 1.0
-import "pages"
 
 ApplicationWindow {
-    // Instagram only serves its full mobile site (and Direct) to browsers it
-    // knows, so the WebView introduces itself as Firefox for Android.
-    readonly property string userAgent:
-        "Mozilla/5.0 (Android 14; Mobile; rv:128.0) Gecko/128.0 Firefox/128.0"
+    // The chat page needs the phone's web engine (Sailfish WebView). It is
+    // loaded by hand so that, if the engine is missing, the app can say so
+    // instead of failing to open.
+    property var chatComponent: Qt.createComponent(Qt.resolvedUrl("pages/ChatPage.qml"))
 
-    initialPage: Component { ChatPage { } }
+    initialPage: chatComponent.status === Component.Error
+                 ? Qt.resolvedUrl("pages/MissingPage.qml") : chatComponent
     cover: Qt.resolvedUrl("cover/CoverPage.qml")
     allowedOrientations: defaultAllowedOrientations
 
     Component.onCompleted: {
-        WebEngineSettings.setPreference("general.useragent.override", userAgent,
-                                        WebEngineSettings.StringPref)
+        if (chatComponent.status === Component.Error)
+            console.warn("InstaBan: " + chatComponent.errorString())
     }
 }

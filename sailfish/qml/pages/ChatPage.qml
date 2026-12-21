@@ -1,6 +1,7 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import Sailfish.WebView 1.0
+import Sailfish.WebEngine 1.0
 import "../components"
 import "../web"
 import "../web/rules.js" as Rules
@@ -19,6 +20,16 @@ WebViewPage {
     readonly property string doomText: qsTr("Just the one your friend sent. No scrolling on.")
 
     allowedOrientations: Orientation.All
+
+    // Instagram only serves its full mobile site (and Direct) to browsers it
+    // knows, so the WebView introduces itself as Firefox for Android.
+    readonly property string userAgent:
+        "Mozilla/5.0 (Android 14; Mobile; rv:128.0) Gecko/128.0 Firefox/128.0"
+
+    Component.onCompleted: {
+        WebEngineSettings.setPreference("general.useragent.override", userAgent,
+                                        WebEngineSettings.StringPref)
+    }
 
     function inject() {
         if (Scripts.ready) web.runJavaScript(Scripts.compose("main", ""))
