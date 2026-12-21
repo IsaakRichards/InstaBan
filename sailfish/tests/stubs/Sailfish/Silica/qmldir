@@ -1,8 +1,0 @@
-module Sailfish.Silica
-singleton Theme 1.0 Theme.qml
-singleton PageStackStub 1.0 PageStackStub.qml
-ApplicationWindow 1.0 ApplicationWindow.qml
-Page 1.0 Page.qml
-Label 1.0 Label.qml
-IconButton 1.0 IconButton.qml
-CoverBackground 1.0 CoverBackground.qml

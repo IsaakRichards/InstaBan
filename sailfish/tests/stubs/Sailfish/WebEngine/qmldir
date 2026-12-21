@@ -1,2 +1,0 @@
-module Sailfish.WebEngine
-singleton WebEngineSettings 1.0 WebEngineSettings.qml
